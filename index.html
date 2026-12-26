@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ONE CREW | Exhibition Stand Design & Build, Egypt and UAE</title>
+<meta name="description" content="Exhibition stands, events and branded environments in Egypt, the UAE and the GCC.">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--v:#5116AD;--y:#FFDE24;--d:#1C083D;--c:#1B1725;--w:#F6F5F2;--l:#EEE9F7;--g:#655F72}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font:400 16px/1.7 Manrope,sans-serif;background:var(--w);color:var(--c)}
+[dir=rtl] body{font-family:Alexandria,sans-serif}
+h1,h2{line-height:1.08;font-weight:800;text-wrap:balance}h2{font-size:clamp(2rem,5vw,4rem);margin-bottom:32px}
+[dir=rtl] h1,[dir=rtl] h2{line-height:1.4}
+header{position:fixed;inset:0 0 auto;z-index:9;display:flex;align-items:center;gap:24px;padding:18px 5vw;color:#fff;transition:.3s}
+header.on{background:var(--d);padding-block:10px}
+.logo{font-weight:800;font-size:22px;letter-spacing:.02em;width:140px;direction:ltr}
+nav{margin-inline-start:auto;display:flex;gap:22px}a{color:inherit;text-decoration:none}
+button,.btn{font:inherit;font-weight:600;cursor:pointer;border:1px solid currentColor;background:none;color:inherit;padding:9px 18px;border-radius:2px;transition:background .25s,color .25s}
+.btn.p{background:var(--y);border-color:var(--y);color:var(--d)}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+#menu{display:none}
+.hero{height:100svh;min-height:600px;background:var(--d);color:#fff;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:0 5vw 90px}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero>div{position:relative;max-width:760px}
+h1{font-size:clamp(2.4rem,6.5vw,5.4rem);min-height:2.2em;display:flex;align-items:flex-end;transition:clip-path .6s;clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}
+h1.out{clip-path:polygon(0 0,0 0,-30% 100%,0 100%)}
+.hero p{max-width:52ch;margin:18px 0 26px;color:var(--l)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.bar{position:absolute;bottom:0;left:0;height:4px;background:var(--y);width:0}
+#pause{position:absolute;bottom:24px;inset-inline-end:5vw;font-size:13px}
+.note{font-size:13px;opacity:.75;margin-top:14px}
+section{padding:100px 5vw}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:24px}
+.pj{grid-column:span 7;min-height:340px;background:linear-gradient(var(--l),var(--l));position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:20px}
+.pj:nth-child(even){grid-column:span 5}
+.pj::before{content:"";position:absolute;inset:18% 22% 30%;border:2px solid var(--v);border-top-width:22px;transform:skewX(-22deg);transition:transform .6s}
+.pj:hover::before{transform:skewX(0) scale(1.12)}
+.pj span{position:relative;font-weight:600}
+.pj[hidden]{display:none}
+[aria-pressed=true]{background:var(--v);border-color:var(--v);color:#fff}
+.dark{background:var(--d);color:#fff}
+.svc{border-top:1px solid #ffffff33}
+.svc summary{cursor:pointer;font-size:clamp(1.2rem,3vw,2.2rem);font-weight:600;padding:22px 0}
+.svc summary:hover{color:var(--y)}.svc p{padding-bottom:22px;color:var(--l);max-width:70ch}
+.ba{position:relative;aspect-ratio:16/8;background:var(--d);overflow:hidden;--p:50%}
+.ba i{position:absolute;inset:20% 18% 16%;transform:skewX(-8deg)}
+.ba .a{border:2px dashed var(--y)}
+.ba .b{background:var(--v);border-top:40px solid var(--y)}
+.ba .top{position:absolute;inset:0;background:var(--l);clip-path:inset(0 0 0 var(--p))}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.ba:focus-within{outline:3px solid var(--y)}
+.ba u{position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:var(--y)}
+.tl{display:flex;gap:2px;overflow-x:auto;scroll-snap-type:x mandatory}
+.tl div{flex:0 0 min(300px,80vw);scroll-snap-align:start;background:var(--l);padding:28px;border-top:6px solid var(--v)}
+.tl b{display:block;font-size:1.4rem}
+form{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:820px}
+input,select,textarea{font:inherit;width:100%;padding:12px;border:1px solid var(--g);border-radius:2px;background:#fff;color:var(--c)}
+.full{grid-column:1/-1}
+pre{white-space:pre-wrap;font:inherit;background:var(--l);padding:16px}pre:empty{display:none}
+footer{background:var(--c);color:var(--w);padding:50px 5vw}
+@media(max-width:850px){#menu{display:block;margin-inline-start:auto}nav{display:none;position:absolute;top:100%;inset-inline:0;background:var(--d);padding:20px 5vw;flex-direction:column}nav.open{display:flex}header .btn.p{display:none}.pj,.pj:nth-child(even){grid-column:1/-1;min-height:260px}form{grid-template-columns:1fr}section{padding-block:70px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="#home">ONE CREW</a>
+<button id="menu" aria-expanded="false" data-ar="القائمة">Menu</button>
+<nav>
+<a href="#home" data-ar="الرئيسية">Home</a><a href="#about" data-ar="من نحن">About</a><a href="#services" data-ar="خدماتنا">Services</a><a href="#projects" data-ar="مشروعاتنا">Projects</a><a href="#contact" data-ar="تواصل معنا">Contact</a>
+</nav>
+<button id="lang">AR</button>
+<a class="btn p" href="#contact" data-ar="ابدأ مشروعك">Start a Project</a>
+</header>
+<main>
+<div class="hero" id="home">
+<canvas id="cv" aria-hidden="true"></canvas>
+<div>
+<h1 id="h">Beyond the stand. Built for impact.</h1>
+<p data-ar="نصمم وننفذ ونسلّم أجنحة المعارض والفعاليات ومساحات العلامات التجارية، من أول فكرة حتى التجربة النهائية.">We design, build and deliver exhibition stands, events and branded environments, from the first concept to the final experience.</p>
+<div class="row"><a class="btn p" href="#contact" data-ar="ابدأ مشروعك">Start Your Project</a><a class="btn" href="#projects" data-ar="شاهد أعمالنا">Explore Our Work</a></div>
+<div class="note" data-ar="رسم تصوري، وليس مشروعًا منفذًا">Conceptual animation, not a completed project</div>
+</div>
+<button id="pause" data-ar="إيقاف / تشغيل">Pause / play</button>
+<div class="bar" id="bar"></div>
+</div>
+
+<section id="projects">
+<h2 data-ar="أعمالنا تتحدث عنا">Our Work Speaks for Itself.</h2>
+<div class="row" id="filters">
+<button data-f="all" aria-pressed="true" data-ar="كل المشروعات">All Projects</button>
+<button data-f="stand" aria-pressed="false" data-ar="أجنحة المعارض">Exhibition Stands</button>
+<button data-f="pav" aria-pressed="false" data-ar="الأجنحة الوطنية">Pavilions</button>
+<button data-f="event" aria-pressed="false" data-ar="الفعاليات">Events</button>
+<button data-f="int" aria-pressed="false" data-ar="التصميم الداخلي">Interiors</button>
+<button data-f="act" aria-pressed="false" data-ar="تفعيل العلامات">Brand Activations</button>
+</div>
+<div class="grid">
+<article class="pj" data-c="stand"><span data-ar="مكان مشروع جناح: العميل، المعرض، المدينة، المساحة، السنة">Stand project slot: client, show, city, area, year</span></article>
+<article class="pj" data-c="pav"><span data-ar="مكان مشروع جناح وطني">Pavilion project slot</span></article>
+<article class="pj" data-c="event"><span data-ar="مكان مشروع فعالية">Event project slot</span></article>
+<article class="pj" data-c="int"><span data-ar="مكان مشروع تصميم داخلي">Interior project slot</span></article>
+<article class="pj" data-c="act"><span data-ar="مكان مشروع تفعيل علامة">Brand activation slot</span></article>
+</div>
+</section>
+
+<section class="dark" id="services">
+<h2 data-ar="خدماتنا">Services</h2>
+<details class="svc" open><summary data-ar="تصميم وتنفيذ أجنحة المعارض">Exhibition Stand Design & Build</summary><p data-ar="أجنحة مخصصة ومن دورين ونظام معياري، رسومات فنية، تصنيع وتركيب وفك.">Custom, double-deck and modular stands, technical drawings, manufacturing, installation and dismantling.</p></details>
+<details class="svc"><summary data-ar="الأجنحة الوطنية والمؤسسية">National & Corporate Pavilions</summary><p data-ar="أجنحة الدول والجهات الحكومية والمساحات متعددة العارضين.">Country and government pavilions, group stands and multi-exhibitor spaces.</p></details>
+<details class="svc"><summary data-ar="الفعاليات وتفعيل العلامات">Events & Brand Activations</summary><p data-ar="مؤتمرات وإطلاق منتجات ومسارح وأنظمة صوت وصورة.">Conferences, product launches, stage production and audio-visual installations.</p></details>
+<details class="svc"><summary data-ar="التصميم الداخلي والتشطيب">Interior Design & Fit-Out</summary><p data-ar="مساحات تجارية ومعارض بيع واستقبال وأثاث حسب الطلب.">Retail, showrooms, reception areas and custom joinery.</p></details>
+<details class="svc"><summary data-ar="الطباعة والهوية">Printing & Branding</summary><p data-ar="طباعة كبيرة ولافتات وحروف أكريليك وصناديق مضيئة.">Large-format printing, signage, acrylic lettering, lightboxes and wayfinding.</p></details>
+<details class="svc"><summary data-ar="خدمات دعم المعارض">Exhibition Support</summary><p data-ar="تأجير أثاث وشاشات، ضيافة، هدايا دعائية ودعم في الموقع.">Furniture and LED rental, catering, giveaways, logistics and on-site support.</p></details>
+</section>
+
+<section id="about">
+<h2 data-ar="فريق واحد، من الطلب حتى التسليم">One Team. From Brief to Handover.</h2>
+<p style="max-width:65ch;margin-bottom:40px" data-ar="تجمع ONE CREW التصميم والخبرة الفنية والتنفيذ في فريق واحد منسق.">ONE CREW brings creative design, technical expertise and production together under one coordinated team.</p>
+<div class="ba" id="ba">
+<i class="b"></i><div class="top"><i class="a"></i></div><u></u>
+<input type="range" min="0" max="100" value="50" aria-label="Compare design and build">
+</div>
+<p class="note" data-ar="اسحب للمقارنة. مثال توضيحي إلى أن تُضاف صور حقيقية للتصميم والتنفيذ.">Drag to compare. A demo until real design and build photos are added.</p>
+</section>
+
+<section>
+<h2 data-ar="كيف نعمل">How We Work</h2>
+<div class="tl" tabindex="0">
+<div><b data-ar="١. الفهم">1. Understand</b><span data-ar="طلب العميل والأهداف ومتطلبات المعرض.">Brief, objectives and show requirements.</span></div>
+<div><b data-ar="٢. التصميم">2. Design</b><span data-ar="الفكرة والمخطط والتصور ثلاثي الأبعاد.">Concept, layout and 3D visualization.</span></div>
+<div><b data-ar="٣. الهندسة">3. Engineer</b><span data-ar="الرسومات الفنية والخامات والاعتمادات.">Technical drawings, materials and approvals.</span></div>
+<div><b data-ar="٤. التنفيذ">4. Build</b><span data-ar="التصنيع والهوية ومراقبة الجودة.">Fabrication, branding and quality control.</span></div>
+<div><b data-ar="٥. التسليم">5. Deliver</b><span data-ar="النقل والتركيب والتشطيب.">Transport, installation and finishing.</span></div>
+<div><b data-ar="٦. الدعم">6. Support</b><span data-ar="التسليم والمساندة والفك.">Handover, on-site help and dismantling.</span></div>
+</div>
+</section>
+
+<section id="contact">
+<h2 data-ar="لنبنِ شيئًا استثنائيًا">Let’s Build Something Exceptional.</h2>
+<form id="f">
+<label><span data-ar="الاسم">Name</span><input name="Name" required></label>
+<label><span data-ar="الشركة">Company</span><input name="Company"></label>
+<input class="full" name="Contact" required placeholder="Email / WhatsApp" aria-label="Email or WhatsApp">
+<input name="Show" placeholder="Exhibition / city" aria-label="Exhibition and city"><input name="Size" type="number" min="1" placeholder="m²" aria-label="Stand size in square meters">
+<textarea class="full" name="Brief" rows="4" placeholder="Brief" aria-label="Brief"></textarea>
+<button class="full" style="background:var(--v);color:#fff" data-ar="جهّز ملخص الطلب">Prepare enquiry summary</button>
+</form>
+<p class="note" data-ar="النموذج تجريبي: لا يرسل أي بيانات بعد.">Prototype form: nothing is sent yet.</p>
+<pre id="out" aria-live="polite"></pre>
+</section>
+</main>
+<footer><div class="logo">ONE CREW</div><p>One Crew. One Vision.</p><p class="note">© 2026 ONE CREW</p></footer>
+
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+let ar=false,msg=0,t=0,last=0,paused=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const heads=[['Beyond the stand. Built for impact.','أكثر من جناح. مصمم ليترك أثرًا.'],['From first sketch to show day.','من أول رسم حتى يوم العرض.'],['One Crew. One Vision.','فريق واحد. رؤية واحدة.']];
+all('[data-ar]').forEach(e=>e.dataset.en=e.textContent);
+const head=()=>$('#h').textContent=heads[msg][+ar];
+$('#lang').onclick=()=>{ar=!ar;const d=document.documentElement;d.lang=ar?'ar':'en';d.dir=ar?'rtl':'ltr';all('[data-ar]').forEach(e=>e.textContent=ar?e.dataset.ar:e.dataset.en);$('#lang').textContent=ar?'EN':'AR';head()};
+$('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));
+all('nav a').forEach(a=>a.onclick=()=>$('nav').classList.remove('open'));
+addEventListener('scroll',()=>$('header').classList.toggle('on',scrollY>40),{passive:true});
+all('#filters button').forEach(b=>b.onclick=()=>{all('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));all('.pj').forEach(p=>p.hidden=b.dataset.f!=='all'&&p.dataset.c!==b.dataset.f)});
+$('#ba input').oninput=e=>$('#ba').style.setProperty('--p',e.target.value+'%');
+$('#f').onsubmit=e=>{e.preventDefault();$('#out').textContent=[...new FormData(e.target)].filter(x=>x[1]).map(x=>x.join(': ')).join('\n')};
+
+/* Hero: an isometric stand that draws itself, then fills in */
+const cv=$('#cv'),x=cv.getContext('2d');let W,H;
+function size(){const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;x.setTransform(r,0,0,r,0,0);draw()}
+function draw(){
+ x.clearRect(0,0,W,H);
+ const wide=W>850,s=Math.min(W,H)/(wide?11:12),ox=W*(wide?(ar?.3:.7):.5),oy=H*(wide?.5:.3);
+ const P=(a,b,c)=>[ox+(a-b)*s*.87,oy+(a+b)*s*.45-c*s];
+ const c=paused?1:(t%12)/12,draws=Math.min(1,c*2),fill=paused?1:Math.max(0,Math.min(1,(c-.45)*4));
+ const face=(pts,col)=>{x.beginPath();pts.forEach((p,i)=>x[i?'lineTo':'moveTo'](...P(...p)));x.closePath();x.globalAlpha=fill;x.fillStyle=col;x.fill();x.globalAlpha=1;
+  x.setLineDash([900*draws,900]);x.strokeStyle='#EEE9F7';x.lineWidth=1.2;x.stroke();x.setLineDash([])};
+ const box=(a,b,z,w,d,h,f1,f2,f3)=>{face([[a,b+d,z],[a+w,b+d,z],[a+w,b+d,z+h],[a,b+d,z+h]],f1);face([[a+w,b,z],[a+w,b+d,z],[a+w,b+d,z+h],[a+w,b,z+h]],f2);face([[a,b,z+h],[a+w,b,z+h],[a+w,b+d,z+h],[a,b+d,z+h]],f3)};
+ box(-3,-3,-.2,6,6,.2,'#2b1260','#220d50','#35186f');
+ box(-3,-3,0,6,.3,3.6,'#5116AD','#3d0f86','#6a2bd0');
+ box(-3,-2.7,0,.3,3,3.6,'#47129b','#3d0f86','#6a2bd0');
+ box(0,.6,0,2,.8,1,'#F6F5F2','#cfc8de','#fff');
+ box(-3,-3,3.9+(1-fill)*1.5,6,2,.5,'#FFDE24','#d9bb10','#ffe966');
+}
+function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;
+ if(!paused&&scrollY<H){t+=dt;draw();const k=Math.floor(t/6)%3;$('#bar').style.width=(t%6)/6*100+'%';
+  if(k!==msg){msg=k;$('#h').classList.add('out');setTimeout(()=>{head();$('#h').classList.remove('out')},600)}}
+ requestAnimationFrame(loop)}
+$('#pause').onclick=()=>{paused=!paused;draw()};
+$('#lang').addEventListener('click',draw);
+addEventListener('resize',size);size();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
